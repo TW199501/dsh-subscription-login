@@ -1,0 +1,21 @@
+# Subscription sign-in for Settings → Models.
+#
+# The two provider rows are ordinary pi-ai catalog routes. Each inherits its
+# endpoint, wire protocol and model catalog from the installed pi-ai package;
+# the grant a sign-in writes lives at the credential record llm-pi-ai/<id>.
+# The final row adds the Host half that carries the sign-in conversation to
+# the Models page card.
+- insert:
+    - id: claude-subscription-provider
+      name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+      config:
+        provider: anthropic
+        displayName: Claude
+    - id: codex-subscription-provider
+      name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+      config:
+        provider: openai-codex
+        displayName: Codex
+    - id: subscription-login
+      name: dsh-subscription-login
+      inject: ['connection']

@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+*.tgz
+.DS_Store
+npm-debug.log*
+pnpm-debug.log*
+
+# Local verification screenshots contain the local app state; not published.
+test/screens/

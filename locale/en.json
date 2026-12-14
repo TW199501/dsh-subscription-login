@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude / Codex subscription sign-in",
+    "description": "Adds Claude (Pro/Max) and ChatGPT (Codex) subscription sign-in cards to Settings → Models. Each card starts the provider's own OAuth flow, so there is no API key to paste. The grant is stored in DSH's credential store as llm-pi-ai/anthropic or llm-pi-ai/openai-codex and refreshes automatically; the model routes come from the shipped pi-ai adapter and their models appear in the model picker. Signing out removes the local grant only. A Claude Pro/Max or ChatGPT Plus/Pro subscription is required."
+  }
+}

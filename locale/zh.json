@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude / Codex 订阅制登录",
+    "description": "在“设置 → 模型”加入 Claude（Pro/Max）与 ChatGPT（Codex）的订阅制登录卡片。每张卡片会启动供应商自己的 OAuth 流程，不需粘贴 API 密钥；授权会存于 DSH 凭据存储区的 llm-pi-ai/anthropic 或 llm-pi-ai/openai-codex 并自动刷新。模型路由由内置的 pi-ai 适配器提供，登录后模型会出现在模型选择器。退出登录只会移除本机授权。需要 Claude Pro/Max 或 ChatGPT Plus/Pro 订阅方案。"
+  }
+}
