@@ -2,16 +2,19 @@ name: index-dispatch
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   notify-index:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Trigger plugin index rebuild
         env:
           GH_TOKEN: ${{ secrets.INDEX_DISPATCH_TOKEN }}
-        run: gh api repos/TW199501/dsh-plugin-index/dispatches -f event_type=plugin-updated
+        run: gh api repos/TW199501/dsh-plugin-index/actions/workflows/rebuild.yml/dispatches -f ref=main
